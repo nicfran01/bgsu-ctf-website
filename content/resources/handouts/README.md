@@ -5,7 +5,7 @@ This folder holds the handouts from club meetings, such as cheat sheets and work
 ## What belongs here
 
 - Handouts given out at a meeting or workshop, one file per handout.
-- PDF is the best format, since GitHub shows a PDF in the browser. If other officers will need to edit a handout, add the source file (for example a `.docx`) next to the PDF with the same name.
+- Upload handouts as PDF only, since GitHub shows a PDF in the browser. Export Word files to PDF first and keep the `.docx` somewhere else, not in this folder.
 
 Challenge files and solve scripts do not go here. Put them in `content/challenges/<slug>/files/` with the write-up.
 

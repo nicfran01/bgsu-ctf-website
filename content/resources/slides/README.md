@@ -5,7 +5,7 @@ This folder holds slide decks from club meetings and workshops. The Resources pa
 ## What belongs here
 
 - One file per deck, from a meeting, workshop, or club event.
-- PDF is the best format, since GitHub shows a PDF in the browser and nobody needs PowerPoint to read it. If other officers will need to edit the deck, add the source file (for example a `.pptx`) next to the PDF with the same name.
+- Upload decks as PDF only, since GitHub shows a PDF in the browser and nobody needs PowerPoint to read it. Export the deck to PDF first and keep the `.pptx` somewhere else, not in this folder.
 - For a deck in Google Slides, use **File > Download > PDF Document** and upload the PDF.
 
 Challenge files and solve scripts do not go here. Put them in `content/challenges/<slug>/files/` with the write-up.
