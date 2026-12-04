@@ -2,19 +2,11 @@ import type { ReactNode } from 'react';
 import { links } from '../lib/content/load';
 import { isRepoConfigured, repoUrl, siteConfig } from '../site.config';
 import styles from './Footer.module.css';
+import { InstagramIcon } from './InstagramIcon';
 
-// Outline icons drawn with currentColor, so they take the link color.
-const instagramIcon = (
-  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" className={styles.icon}>
-    <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
-    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
-    <circle cx="17.5" cy="6.5" r="1.25" fill="currentColor" />
-  </svg>
-);
-
-/** Icons for known sites, matched on the link's host name. */
+/** Icons for known sites, matched on the link's host name. They take the link color. */
 const ICONS_BY_HOST: Record<string, ReactNode> = {
-  'instagram.com': instagramIcon,
+  'instagram.com': <InstagramIcon className={styles.icon} />,
 };
 
 function iconFor(url: string): ReactNode {

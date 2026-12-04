@@ -1,0 +1,116 @@
+{
+"boxes": [
+{
+"text": "BGSU",
+"confidence": 100.0,
+"top": 60,
+"bottom": 126,
+"left": 527,
+"right": 741
+},
+{
+"text": "CTF CLUB",
+"confidence": 97.3,
+"top": 140,
+"bottom": 204,
+"left": 464,
+"right": 828
+},
+{
+"text": "HALLOEWEEN PARTY",
+"confidence": 98.8,
+"top": 265,
+"bottom": 347,
+"left": 75,
+"right": 1011
+},
+{
+"text": "SIX CATEGORIES. CUSTOM CHALLENGES. ONE NIGHT OF HACKING!",
+"confidence": 99.1,
+"top": 353,
+"bottom": 396,
+"left": 23,
+"right": 1055
+},
+{
+"text": "1st",
+"confidence": 100.0,
+"top": 547,
+"bottom": 576,
+"left": 338,
+"right": 389
+},
+{
+"text": "2nd",
+"confidence": 100.0,
+"top": 758,
+"bottom": 788,
+"left": 914,
+"right": 970
+},
+{
+"text": "3rd",
+"confidence": 100.0,
+"top": 858,
+"bottom": 889,
+"left": 289,
+"right": 340
+},
+{
+"text": "SIX CATEGORIES: CRYPTOGRAPHY, WEB EXPLOITATION, STEGANOGRAPHY,",
+"confidence": 99.4,
+"top": 938,
+"bottom": 977,
+"left": 57,
+"right": 1031
+},
+{
+"text": "REVERSE ENGINEERING, NETWORK SECURITY, AND OSINT.",
+"confidence": 99.7,
+"top": 986,
+"bottom": 1025,
+"left": 156,
+"right": 920
+},
+{
+"text": "PRIZES FOR TOP 3 PLACEMENTS",
+"confidence": 99.0,
+"top": 1033,
+"bottom": 1073,
+"left": 324,
+"right": 763
+},
+{
+"text": "FREE PIZZA & SODA SPONSORED BY CS DEPARTMENT!",
+"confidence": 98.9,
+"top": 1081,
+"bottom": 1120,
+"left": 178,
+"right": 909
+},
+{
+"text": "NO EXPERIENCE REQUIRED.",
+"confidence": 99.9,
+"top": 1128,
+"bottom": 1170,
+"left": 358,
+"right": 726
+},
+{
+"text": "Wednesday, 10-28-26",
+"confidence": 99.3,
+"top": 1190,
+"bottom": 1251,
+"left": 250,
+"right": 821
+},
+{
+"text": "6:00PM, Hayes Hall 118",
+"confidence": 98.4,
+"top": 1258,
+"bottom": 1316,
+"left": 242,
+"right": 846
+}
+]
+}

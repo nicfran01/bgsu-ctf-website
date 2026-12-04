@@ -1,0 +1,396 @@
+{
+"boxes": [
+{
+"text": "BGLC",
+"confidence": 99.9,
+"top": 22,
+"bottom": 140,
+"left": 823,
+"right": 1208
+},
+{
+"text": "CTF",
+"confidence": 99.8,
+"top": 23,
+"bottom": 135,
+"left": 1429,
+"right": 1727
+},
+{
+"text": "X",
+"confidence": 63.1,
+"top": 42,
+"bottom": 136,
+"left": 1249,
+"right": 1409
+},
+{
+"text": "LAN",
+"confidence": 99.9,
+"top": 88,
+"bottom": 593,
+"left": 424,
+"right": 1182
+},
+{
+"text": "PARTY",
+"confidence": 99.9,
+"top": 63,
+"bottom": 620,
+"left": 1042,
+"right": 2116
+},
+{
+"text": "Join us for an electrifying night of games, food, and fun! Bring",
+"confidence": 98.9,
+"top": 651,
+"bottom": 736,
+"left": 212,
+"right": 2354
+},
+{
+"text": "your PC, along with any games you want to play, and connect to our",
+"confidence": 99.0,
+"top": 728,
+"bottom": 809,
+"left": 176,
+"right": 2389
+},
+{
+"text": "local multiplayer network. Or, if you prefer, grab a controller and",
+"confidence": 99.5,
+"top": 794,
+"bottom": 882,
+"left": 160,
+"right": 2407
+},
+{
+"text": "enjoy some console games from the Wii, Xbox 360, Switch 2, and NES!",
+"confidence": 98.9,
+"top": 869,
+"bottom": 952,
+"left": 160,
+"right": 2398
+},
+{
+"text": "You can compete in tournaments, or just hang out and play casually!",
+"confidence": 98.8,
+"top": 940,
+"bottom": 1025,
+"left": 160,
+"right": 2395
+},
+{
+"text": "Pizza will also be provided. No membership or payments needed.",
+"confidence": 99.0,
+"top": 1012,
+"bottom": 1095,
+"left": 242,
+"right": 2313
+},
+{
+"text": "Mario Kart",
+"confidence": 95.3,
+"top": 1118,
+"bottom": 1191,
+"left": 304,
+"right": 679
+},
+{
+"text": "Super Mario 64 Co-0p",
+"confidence": 98.1,
+"top": 1110,
+"bottom": 1201,
+"left": 860,
+"right": 1589
+},
+{
+"text": "Jackbox",
+"confidence": 100.0,
+"top": 1111,
+"bottom": 1196,
+"left": 1873,
+"right": 2147
+},
+{
+"text": "Super Smash Bros.",
+"confidence": 99.9,
+"top": 1193,
+"bottom": 1274,
+"left": 183,
+"right": 790
+},
+{
+"text": "Wii Sports",
+"confidence": 98.5,
+"top": 1191,
+"bottom": 1276,
+"left": 1037,
+"right": 1416
+},
+{
+"text": "Dance Dance Revolution",
+"confidence": 100.0,
+"top": 1191,
+"bottom": 1271,
+"left": 1608,
+"right": 2402
+},
+{
+"text": "Halo",
+"confidence": 99.0,
+"top": 1264,
+"bottom": 1349,
+"left": 403,
+"right": 578
+},
+{
+"text": "Call of Duty",
+"confidence": 98.1,
+"top": 1268,
+"bottom": 1351,
+"left": 1006,
+"right": 1450
+},
+{
+"text": "3DS/DS Games",
+"confidence": 99.8,
+"top": 1264,
+"bottom": 1351,
+"left": 1784,
+"right": 2232
+},
+{
+"text": "Team Fortress 2",
+"confidence": 97.7,
+"top": 1351,
+"bottom": 1417,
+"left": 224,
+"right": 764
+},
+{
+"text": "Left 4 Dead 2",
+"confidence": 100.0,
+"top": 1347,
+"bottom": 1419,
+"left": 989,
+"right": 1463
+},
+{
+"text": "Quake",
+"confidence": 100.0,
+"top": 1342,
+"bottom": 1430,
+"left": 1907,
+"right": 2109
+},
+{
+"text": "Minecraft",
+"confidence": 100.0,
+"top": 1422,
+"bottom": 1495,
+"left": 322,
+"right": 661
+},
+{
+"text": "DOOM",
+"confidence": 99.9,
+"top": 1420,
+"bottom": 1497,
+"left": 1144,
+"right": 1311
+},
+{
+"text": "...and many more!",
+"confidence": 98.9,
+"top": 1419,
+"bottom": 1503,
+"left": 1709,
+"right": 2313
+},
+{
+"text": "When & Where?",
+"confidence": 94.8,
+"top": 1582,
+"bottom": 1670,
+"left": 1592,
+"right": 2418
+},
+{
+"text": ">November 16th",
+"confidence": 100.0,
+"top": 1700,
+"bottom": 1761,
+"left": 1577,
+"right": 2049
+},
+{
+"text": ">8:30-10 P.M.",
+"confidence": 99.8,
+"top": 1788,
+"bottom": 1847,
+"left": 1576,
+"right": 2010
+},
+{
+"text": ">Education 201",
+"confidence": 98.4,
+"top": 1872,
+"bottom": 1934,
+"left": 1576,
+"right": 2011
+},
+{
+"text": "What to Bring?",
+"confidence": 97.9,
+"top": 2010,
+"bottom": 2093,
+"left": 1562,
+"right": 2444
+},
+{
+"text": "Nothing is mandatory to",
+"confidence": 99.8,
+"top": 2105,
+"bottom": 2176,
+"left": 1561,
+"right": 2274
+},
+{
+"text": "bring, but we will NOT be",
+"confidence": 98.5,
+"top": 2166,
+"bottom": 2241,
+"left": 1559,
+"right": 2331
+},
+{
+"text": "providing the following:",
+"confidence": 99.6,
+"top": 2229,
+"bottom": 2306,
+"left": 1558,
+"right": 2299
+},
+{
+"text": "Interest",
+"confidence": 100.0,
+"top": 2276,
+"bottom": 2366,
+"left": 526,
+"right": 1038
+},
+{
+"text": "> PCs",
+"confidence": 95.5,
+"top": 2293,
+"bottom": 2366,
+"left": 1615,
+"right": 1791
+},
+{
+"text": "Form",
+"confidence": 99.9,
+"top": 2347,
+"bottom": 2427,
+"left": 640,
+"right": 914
+},
+{
+"text": "PC Games",
+"confidence": 100.0,
+"top": 2362,
+"bottom": 2425,
+"left": 1678,
+"right": 1940
+},
+{
+"text": "3DS/DS Consoles",
+"confidence": 99.5,
+"top": 2425,
+"bottom": 2492,
+"left": 1678,
+"right": 2149
+},
+{
+"text": "Controllers will be",
+"confidence": 97.7,
+"top": 2487,
+"bottom": 2553,
+"left": 1562,
+"right": 2150
+},
+{
+"text": "provided, but you may also",
+"confidence": 99.7,
+"top": 2547,
+"bottom": 2626,
+"left": 1558,
+"right": 2362
+},
+{
+"text": "bring your own.",
+"confidence": 99.9,
+"top": 2623,
+"bottom": 2685,
+"left": 1564,
+"right": 2023
+},
+{
+"text": "Questions?",
+"confidence": 99.9,
+"top": 2720,
+"bottom": 2806,
+"left": 1687,
+"right": 2322
+},
+{
+"text": "Please email our presidents:",
+"confidence": 99.6,
+"top": 2821,
+"bottom": 2896,
+"left": 1569,
+"right": 2429
+},
+{
+"text": "BGLC\uff1a bryceas@bgsu.edu",
+"confidence": 96.9,
+"top": 2892,
+"bottom": 2959,
+"left": 1642,
+"right": 2361
+},
+{
+"text": "CTF: nicfran@bgsu.edu",
+"confidence": 97.6,
+"top": 2955,
+"bottom": 3022,
+"left": 1657,
+"right": 2344
+},
+{
+"text": "To individuals with disabilities, please indicate if you need special services, assistance or appropriate",
+"confidence": 99.7,
+"top": 3135,
+"bottom": 3190,
+"left": 114,
+"right": 2447
+},
+{
+"text": "modifications to fully participate in this event by contacting Accessibility Services at access@bgsu.edu,",
+"confidence": 98.8,
+"top": 3185,
+"bottom": 3240,
+"left": 114,
+"right": 2442
+},
+{
+"text": "419-372-8495. Please notify us prior to any event.",
+"confidence": 98.8,
+"top": 3231,
+"bottom": 3288,
+"left": 718,
+"right": 1837
+}
+]
+}

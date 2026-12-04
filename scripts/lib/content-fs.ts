@@ -14,6 +14,7 @@ export interface ContentTree {
   about: SourceFile | undefined;
   platforms: SourceFile | undefined;
   links: SourceFile | undefined;
+  events: SourceFile | undefined;
   filesBySlug: Record<string, ChallengeFile[]>;
   /** Problems found while walking the folders (for example a folder with no markdown file). */
   issues: ContentIssue[];
@@ -89,13 +90,14 @@ export function readContentTree(rootDir: string): ContentTree {
   const optional = (name: string) => (existsSync(join(contentDir, name)) ? read(join(contentDir, name)) : undefined);
   const platforms = optional('platforms.json');
   const links = optional('links.json');
+  const events = optional('events.json');
 
   const ctx: ValidationContext = {
     assetExists: (repoPath) => existsSync(join(rootDir, ...repoPath.split('/'))),
     filesFor: (slug) => filesBySlug[slug] ?? [],
   };
 
-  return { challenges, tools, about, platforms, links, filesBySlug, issues, ctx };
+  return { challenges, tools, about, platforms, links, events, filesBySlug, issues, ctx };
 }
 
 /** Reads and validates everything under content/. */

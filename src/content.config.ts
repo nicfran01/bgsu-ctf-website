@@ -46,6 +46,24 @@ export const PLATFORM_FOCUS = [
 ] as const;
 export const PLATFORM_COSTS = ['free', 'freemium', 'paid'] as const;
 
+// Suggestions in the event popup on the Home page. When a flyer's title or text
+// has one of the words, challenges and tools whose category or tags include one
+// of the matching values are suggested. Words match at the start of a word, so
+// "decompil" matches "decompiler". Add a row here for a new meeting topic.
+export const EVENT_TOPICS: { words: string[]; match: string[] }[] = [
+  { words: ['osint', 'open source intelligence', 'geolocat', 'public information'], match: ['osint', 'recon'] },
+  { words: ['web', 'xss', 'sql injection', 'owasp', 'juice shop', 'cookie', 'session', 'https'], match: ['web'] },
+  { words: ['crypto', 'cipher', 'encrypt', 'xor', 'rsa'], match: ['crypto'] },
+  { words: ['steganography', 'stego', 'hide secrets', 'spectrogram', 'lsb'], match: ['steganography'] },
+  { words: ['forensic', 'hard drive', 'deleted files', 'metadata'], match: ['forensics', 'metadata'] },
+  { words: ['network', 'wireshark', 'nmap', 'packet', 'traffic', 'pcap', 'firewall'], match: ['network', 'pcap'] },
+  { words: ['reverse engineering', 'binary ninja', 'ghidra', 'decompil', 'disassembl'], match: ['reverse'] },
+  { words: ['password', 'authentication', 'hashes', 'hashing'], match: ['password', 'hashes'] },
+  { words: ['binary exploitation', 'buffer overflow', 'pwn'], match: ['pwn'] },
+  { words: ['hex'], match: ['hex'] },
+  { words: ['tailscale', 'zero trust', 'vpn', 'self-host', 'host your own'], match: ['vpn', 'zero-trust', 'self-hosting'] },
+];
+
 // Display labels. Anything missing here falls back to the raw value.
 export const LABELS: Record<string, string> = {
   web: 'Web',

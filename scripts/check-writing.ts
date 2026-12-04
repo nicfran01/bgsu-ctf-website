@@ -46,7 +46,13 @@ for (const abs of walk(join(root, 'content'), (n) => n.endsWith('.md'))) {
   fileCount++;
 }
 
+// content/events.json holds text copied from the club's Instagram posts by
+// scripts/sync-instagram.ts, so the writing rules do not apply to it (the same as
+// the verbatim prompt in a write-up). The build still validates its fields.
+const COPIED_TEXT = new Set(['content/events.json']);
+
 for (const abs of walk(join(root, 'content'), (n) => n.endsWith('.json'))) {
+  if (COPIED_TEXT.has(toPosix(relative(root, abs)))) continue;
   findings.push(...lintJson(toPosix(relative(root, abs)), readFileSync(abs, 'utf8')));
   fileCount++;
 }

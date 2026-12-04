@@ -117,7 +117,7 @@ The tool page shows it in a box above the guide, and the tool card on the Tools 
 
 ## Add a platform
 
-Practice sites and courses live in `content/platforms.json`. Each entry becomes a card on the Platforms page and a link in the row on the Home page. To add one, copy an entry, paste it at the end of the list, and change the values:
+Practice sites and courses live in `content/platforms.json`. Each entry becomes a card on the Platforms page. To add one, copy an entry, paste it at the end of the list, and change the values:
 
 ```json
   {
@@ -173,6 +173,84 @@ The Resources page has two buttons that open these folders on GitHub:
 - `content/resources/slides/` for slide decks
 
 Upload the file to the right folder (on GitHub: **Add file > Upload files**) and open a pull request. Start the file name with the meeting date, such as `2026-11-05-intro-to-steganography.pdf`, and prefer PDF so it opens in the browser. The site never copies these files, so nothing else needs to change. The `README.md` in each folder has the details.
+
+## Instagram events
+
+The **Events** row on the Home page shows the club's newest Instagram posts. Nobody has to add them by hand. [Behold](https://behold.so), a free service, reads the club account and publishes the recent posts as a JSON feed. The **Sync Instagram events** workflow checks that feed every 6 hours, and for each new post it:
+
+1. downloads the full, uncropped image into `content/events/images/`,
+2. reads the text in the image with [RapidOCR](https://github.com/RapidAI/RapidOCR) (free, open source OCR that runs inside the workflow, no AI service or key),
+3. picks out the parts of the club's post layout: the big line is the title, the date bar at the bottom becomes the **when** line (for example `Wednesday, 10-14-26 · 6:00PM, Hayes Hall 118`), and the rest becomes the details,
+4. adds an entry to `content/events.json`, commits it, and redeploys the site.
+
+Up to 30 posts are kept (`eventCount` in `src/site.config.ts`), about a school year of weekly posts, and older images are deleted. Behold's free plan only sends the newest 6 posts, and older ones cannot be paged back to, but posts already added stay on the site after they leave the feed, so the row keeps growing. Posts from before the sync started can be added from their image files (see [Add older posts](#add-older-posts)). Behold's free plan updates the feed once a day, so a new post can take up to a day to show on the site. To take a post off the site, hide it in Behold; the next sync removes it.
+
+### Posts that read well
+
+The reader is tuned to the club's usual layout: the BGSU CTF Club header, a big title, a description, and the date bar at the bottom. The title is the first line from the top with clearly bigger letters than the rest, so big logo text inside a picture lower down does not replace it. If no title is found, the caption's first line is used (if it has at least two words), then the first short sentence of the text.
+
+The OCR reader runs in Python. To use the commands below on your own computer, install it once (Python 3.11 or newer):
+
+```bash
+pip install -r scripts/ocr/requirements.txt
+```
+
+If that Python is not `python3` (for example a virtual environment), set `OCR_PYTHON=/path/to/python`.
+
+To see how a design reads before you post it, run OCR on the image file:
+
+```bash
+npm run sync:events -- --read path/to/post.png
+```
+
+### Add older posts
+
+For a post that is no longer in the feed, save its flyer image and run:
+
+```bash
+npm run sync:events -- --add path/to/flyer.jpg 2026-10-14 https://www.instagram.com/p/DeaGRblTTb_/
+```
+
+The date is the day it was posted (the event date works too; it only sets the order). The post link is optional: without it, the flyer still shows, and its popup has no Instagram button. This reads the image the same way, adds the entry, and copies the image into `content/events/images/`. Check the title and when line in `content/events.json`, then commit both. If the same post later shows up in the feed, it is not added twice. Convert large PNG files to JPEG first (about 350 KB instead of 1 MB), for example with `sips -s format jpeg flyer.png --out flyer.jpg` on a Mac.
+
+### Event popup
+
+Clicking a card opens a popup with the full flyer and the challenges and tool guides on this site that fit the meeting. The suggestions come from words on the flyer: `EVENT_TOPICS` in `src/content.config.ts` lists the words for each topic (for example "osint", "open source intelligence") and the categories and tags they match. A tool named on the flyer, such as Wireshark, is listed first. To get suggestions for a new kind of meeting, add a row there.
+
+### Fix an event
+
+If something comes out wrong, edit `content/events.json`:
+
+```json
+  {
+    "id": "17907927198561043",
+    "title": "Reverse Engineering",
+    "date": "2026-10-14",
+    "url": "https://www.instagram.com/p/DeaGRblTTb_/",
+    "image": "content/events/images/17907927198561043.jpg",
+    "when": "Wednesday, 10-14-26 · 6:00PM, Hayes Hall 118",
+    "details": "How to read a program with no source code!\nLearn how programs get taken apart, then crack three challenges with Binary Ninja.",
+    "caption": "Ever wonder how software gets cracked or old games get rebuilt? Come learn reverse engineering with us tonight!!"
+  }
+```
+
+`id`, `title`, `date` (the day it was posted), and `image` are required; `url` (the post), `when`, `details` (one paragraph per line, also used as the flyer's description for screen readers), and `caption` are optional. The card shows `when` under the title as a date, time, and place, each with an icon and always in the same format (for example "Wed, Oct 14, 2026", "6:00 PM", "Hayes Hall 118"), however the flyer wrote it. Its weekday is worked out from the date. Without a `when`, the card shows the post date. Your edits stay because the sync never changes an entry that is already in the file. Since its text is copied from the posts, this file is skipped by the writing linter, though the build still checks every field and that the image exists.
+
+### Instagram setup (one time)
+
+The club account must be a professional (Business or Creator) Instagram account.
+
+1. Sign up at [behold.so](https://behold.so) (the free plan is enough).
+2. Go to **Sources**, click **+ Add source**, choose a basic Instagram source, click **Connect**, and log in to Instagram as the club account. If someone else has the Instagram login, Behold can give you a link to send them instead.
+3. Create a **JSON feed** from that source and copy its URL. It looks like `https://feeds.behold.so/AbC123`.
+4. In this repository, go to **Settings > Secrets and variables > Actions** and add a secret named `BEHOLD_FEED_URL` with that URL. Keeping it secret stops other sites from using up the plan's 1,200 monthly feed reads (the workflow uses about 124).
+5. Go to **Actions > Sync Instagram events** and click **Run workflow** to pull the current posts.
+
+The workflow commits straight to `main`. If `main` has a rule that requires pull requests, add **GitHub Actions** to the rule's bypass list, or the push fails.
+
+If the club changes its Instagram password, reconnect the source in Behold.
+
+To run the sync on your own computer, set the feed URL in your shell first: `BEHOLD_FEED_URL=... npm run sync:events`.
 
 ## Writing rules
 
@@ -287,9 +365,11 @@ content/             all site content
   tools/             one folder per tool guide
   platforms.json     practice platforms
   links.json         club links
+  events.json        Instagram posts shown on the Home page (written by the sync)
+  events/images/     images for those posts
   resources/         handouts/ and slides/ folders linked from the Resources page
   about.md           About page
-scripts/             linter, scaffold scripts, Vite content plugin, tests
+scripts/             linter, scaffold scripts, Instagram sync, Vite content plugin, tests
   writing-rules.ts   banned words and warning patterns (edit this to change the rules)
 src/
   site.config.ts     club name, tagline, GitHub owner, repo, and branch

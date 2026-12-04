@@ -1,10 +1,10 @@
-// Loads every challenge, tool, platform, link, and the About page at build time with
+// Loads every challenge, tool, platform, link, event, and the About page at build time with
 // import.meta.glob. Adding a folder under content/ is enough for it to show up.
 // The "?content" query is handled by scripts/vite-content-plugin.ts, which
 // parses and validates each file before it reaches the browser. Markdown
 // bodies are loaded separately, on demand, by useMarkdownBody.
 
-import type { ChallengeSummary, ContentIssue, LinkEntry, LoadedEntry, PlatformEntry, ToolSummary } from './types';
+import type { ChallengeSummary, ContentIssue, EventEntry, LinkEntry, LoadedEntry, PlatformEntry, ToolSummary } from './types';
 
 const challengeModules = import.meta.glob<LoadedEntry<ChallengeSummary>>('/content/challenges/*/writeup.md', {
   query: '?content',
@@ -32,6 +32,11 @@ const linkModules = import.meta.glob<LoadedEntry<LinkEntry[]>>('/content/links.j
   import: 'default',
   eager: true,
 });
+const eventModules = import.meta.glob<LoadedEntry<EventEntry[]>>('/content/events.json', {
+  query: '?content',
+  import: 'default',
+  eager: true,
+});
 
 const entries = [
   ...Object.values(challengeModules),
@@ -39,6 +44,7 @@ const entries = [
   ...Object.values(aboutModules),
   ...Object.values(platformModules),
   ...Object.values(linkModules),
+  ...Object.values(eventModules),
 ];
 const items = <T,>(modules: Record<string, LoadedEntry<T>>): T[] =>
   Object.values(modules).flatMap((m) => (m.item === null ? [] : [m.item]));
@@ -58,6 +64,9 @@ export const platforms: PlatformEntry[] = items(platformModules)[0] ?? [];
 
 /** In the order they appear in content/links.json. */
 export const links: LinkEntry[] = items(linkModules)[0] ?? [];
+
+/** Club Instagram posts from content/events.json, newest first. */
+export const events: EventEntry[] = items(eventModules)[0] ?? [];
 
 /** Problems found while loading. A production build stops before this can be non-empty. */
 export const contentIssues: ContentIssue[] = entries.flatMap((e) => e.issues);

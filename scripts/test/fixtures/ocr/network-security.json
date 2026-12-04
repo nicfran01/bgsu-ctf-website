@@ -1,0 +1,76 @@
+{
+"boxes": [
+{
+"text": "BGSU",
+"confidence": 100.0,
+"top": 59,
+"bottom": 128,
+"left": 526,
+"right": 742
+},
+{
+"text": "CTF CLUB",
+"confidence": 97.5,
+"top": 139,
+"bottom": 206,
+"left": 462,
+"right": 829
+},
+{
+"text": "NETWORK SECURITY",
+"confidence": 98.6,
+"top": 256,
+"bottom": 342,
+"left": 60,
+"right": 1031
+},
+{
+"text": "READ THE TRAFFIC NOBODY EXPECTED YOU TO SEE!",
+"confidence": 98.9,
+"top": 349,
+"bottom": 398,
+"left": 124,
+"right": 955
+},
+{
+"text": "LEARN WIRESHARK AND NMAP, THEN DIG THROUGH REAL PACKET",
+"confidence": 99.7,
+"top": 997,
+"bottom": 1039,
+"left": 77,
+"right": 1010
+},
+{
+"text": "CAPTURES TO HUNT DOWN HIDDEN FLAGS.",
+"confidence": 99.9,
+"top": 1049,
+"bottom": 1089,
+"left": 244,
+"right": 843
+},
+{
+"text": "NO EXPERIENCE REQUIRED.",
+"confidence": 99.2,
+"top": 1121,
+"bottom": 1166,
+"left": 347,
+"right": 737
+},
+{
+"text": "Wednesday, 10-21-26",
+"confidence": 99.6,
+"top": 1190,
+"bottom": 1251,
+"left": 255,
+"right": 816
+},
+{
+"text": "6:00PM, Hayes Hall 118",
+"confidence": 99.8,
+"top": 1258,
+"bottom": 1316,
+"left": 242,
+"right": 846
+}
+]
+}

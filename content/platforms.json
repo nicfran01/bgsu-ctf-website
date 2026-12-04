@@ -4,80 +4,183 @@
     "url": "https://cryptohack.org/",
     "summary": "Free cryptography course with challenges that start with encoding and XOR and build up to RSA, elliptic curves, and attacks on real protocols.",
     "category": "learning",
-    "focus": ["crypto"],
+    "focus": [
+      "crypto"
+    ],
     "cost": "free",
-    "tags": ["rsa", "aes", "elliptic-curves"]
+    "tags": [
+      "rsa",
+      "aes",
+      "elliptic-curves"
+    ]
   },
   {
     "name": "OverTheWire",
     "url": "https://overthewire.org/wargames/",
     "summary": "Wargames played over SSH, starting with Bandit for Linux command line basics and moving on to binary exploitation in Narnia and Behemoth.",
     "category": "practice",
-    "focus": ["general", "pwn"],
+    "focus": [
+      "general",
+      "pwn"
+    ],
     "cost": "free",
-    "tags": ["linux", "ssh", "bandit"]
+    "tags": [
+      "linux",
+      "ssh",
+      "bandit"
+    ]
   },
   {
     "name": "PortSwigger Web Security Academy",
     "url": "https://portswigger.net/web-security",
     "summary": "Free web security course from the makers of Burp Suite, with a lab for each topic such as SQL injection, XSS, and access control.",
     "category": "learning",
-    "focus": ["web"],
+    "focus": [
+      "web"
+    ],
     "cost": "free",
-    "tags": ["burp-suite", "sqli", "xss"]
+    "tags": [
+      "burp-suite",
+      "sqli",
+      "xss"
+    ]
   },
   {
     "name": "pwn.college",
     "url": "https://pwn.college/",
     "summary": "Arizona State University's free course with hands-on modules on Linux basics, reverse engineering, and binary exploitation.",
     "category": "learning",
-    "focus": ["pwn", "reverse"],
+    "focus": [
+      "pwn",
+      "reverse"
+    ],
     "cost": "free",
-    "tags": ["asu", "linux", "binary-exploitation"]
+    "tags": [
+      "asu",
+      "linux",
+      "binary-exploitation"
+    ]
   },
   {
     "name": "CyLab Security Academy",
     "url": "https://cylabacademy.org/",
     "summary": "Carnegie Mellon's free cybersecurity learning platform, formerly picoCTF, with beginner challenges in the common CTF categories.",
     "category": "learning",
-    "focus": ["general"],
+    "focus": [
+      "general"
+    ],
     "cost": "free",
-    "tags": ["picoctf", "beginner", "cmu"]
+    "tags": [
+      "picoctf",
+      "beginner",
+      "cmu"
+    ]
   },
   {
     "name": "Hack The Box",
     "url": "https://www.hackthebox.com/",
     "summary": "Vulnerable machines and challenges you attack in a lab over VPN, plus guided courses in HTB Academy.",
     "category": "practice",
-    "focus": ["general", "web", "active-directory"],
+    "focus": [
+      "general",
+      "web",
+      "active-directory"
+    ],
     "cost": "freemium",
-    "tags": ["htb", "vpn", "machines"]
+    "tags": [
+      "htb",
+      "vpn",
+      "machines"
+    ]
   },
   {
     "name": "TryHackMe",
     "url": "https://tryhackme.com/",
     "summary": "Guided rooms for beginners that run in the browser, many with a machine you start and attack as you read.",
     "category": "learning",
-    "focus": ["general"],
+    "focus": [
+      "general"
+    ],
     "cost": "freemium",
-    "tags": ["thm", "beginner", "rooms"]
+    "tags": [
+      "thm",
+      "beginner",
+      "rooms"
+    ]
   },
   {
     "name": "OWASP Juice Shop",
     "url": "https://owasp.org/www-project-juice-shop/",
     "summary": "An intentionally insecure web shop you run on your own computer to practice finding web bugs, with a built-in score board.",
     "category": "practice",
-    "focus": ["web"],
+    "focus": [
+      "web"
+    ],
     "cost": "free",
-    "tags": ["owasp", "docker", "self-hosted"]
+    "tags": [
+      "owasp",
+      "docker",
+      "self-hosted"
+    ]
+  },
+  {
+    "name": "CyberDefenders",
+    "url": "https://cyberdefenders.org/",
+    "summary": "Blue team labs where you investigate real-looking incidents from packet captures, disk images, and memory dumps.",
+    "category": "practice",
+    "focus": [
+      "forensics",
+      "network"
+    ],
+    "cost": "freemium",
+    "tags": [
+      "blue-team",
+      "dfir",
+      "pcap"
+    ]
+  },
+  {
+    "name": "Malware-Traffic-Analysis.net",
+    "url": "https://www.malware-traffic-analysis.net/",
+    "summary": "Packet captures of real malware infections, with training exercises and answers for practicing traffic analysis in Wireshark.",
+    "category": "practice",
+    "focus": [
+      "network",
+      "forensics"
+    ],
+    "tags": [
+      "pcap",
+      "malware",
+      "exercises"
+    ]
+  },
+  {
+    "name": "Wireshark Sample Captures",
+    "url": "https://wiki.wireshark.org/SampleCaptures",
+    "summary": "A list of capture files sorted by protocol, for learning what normal traffic looks like before solving pcap challenges.",
+    "category": "learning",
+    "focus": [
+      "network"
+    ],
+    "tags": [
+      "pcap",
+      "wireshark",
+      "protocols"
+    ]
   },
   {
     "name": "CTFtime",
     "url": "https://ctftime.org/",
     "summary": "Calendar of upcoming CTF events, with team rankings and links to write-ups from past events.",
     "category": "events",
-    "focus": ["general"],
+    "focus": [
+      "general"
+    ],
     "cost": "free",
-    "tags": ["calendar", "rankings", "write-ups"]
+    "tags": [
+      "calendar",
+      "rankings",
+      "write-ups"
+    ]
   }
 ]

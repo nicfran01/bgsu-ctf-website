@@ -20,6 +20,7 @@ import type {
   ChallengeFile,
   ChallengeFrontmatter,
   ContentIssue,
+  EventEntry,
   LinkEntry,
   PlatformEntry,
   Tool,
@@ -70,7 +71,7 @@ class FieldReader {
     private readonly where: { entry?: string; line?: number } = {},
   ) {}
 
-  private fail(field: string, message: string) {
+  fail(field: string, message: string) {
     const name = this.where.entry ? `${this.where.entry} > ${field}` : field;
     this.issues.push({ file: this.file, field: name, message, line: this.where.line ?? 1 });
   }
@@ -437,12 +438,14 @@ function jsonSyntaxIssue(file: SourceFile, err: SyntaxError): ContentIssue {
 
 /**
  * Parses a JSON file whose top level is a list of objects, then reads each
- * object with `read`. Issues name the entry (by its "name" value) and field.
+ * object with `read`. Issues name the entry (by its `key` value, "name" unless
+ * given) and field. Two entries with the same `key` value are an error.
  */
-function loadJsonList<T extends { name: string }>(
+function loadJsonList<T extends object>(
   file: SourceFile,
   fields: readonly string[],
   read: (r: FieldReader) => T,
+  key: keyof T & string = 'name' as keyof T & string,
 ): { items: T[]; issues: ContentIssue[] } {
   let data: unknown;
   try {
@@ -466,14 +469,15 @@ function loadJsonList<T extends { name: string }>(
       issues.push({ file: file.path, field: fallback, line, message: 'each entry must be an object in { } braces' });
       return;
     }
-    const rawName = (raw as Data).name;
+    const rawName = (raw as Data)[key];
     const entry = typeof rawName === 'string' && rawName.trim() ? rawName.trim() : fallback;
     const r = new FieldReader(file.path, raw as Data, { entry, line });
     const item = read(r);
     r.unknownKeys(fields);
-    const key = item.name.toLowerCase();
-    if (key && seen.has(key)) issues.push({ file: file.path, field: `${entry} > name`, line, message: `"${item.name}" is listed more than once` });
-    seen.add(key);
+    const value = String(item[key]);
+    const seenKey = value.toLowerCase();
+    if (seenKey && seen.has(seenKey)) issues.push({ file: file.path, field: `${entry} > ${key}`, line, message: `"${value}" is listed more than once` });
+    seen.add(seenKey);
     issues.push(...r.issues);
     if (!r.issues.length) items.push(item);
   });
@@ -482,6 +486,7 @@ function loadJsonList<T extends { name: string }>(
 
 const PLATFORM_FIELDS = ['name', 'url', 'summary', 'category', 'focus', 'cost', 'tags'] as const;
 const LINK_FIELDS = ['name', 'url', 'description'] as const;
+const EVENT_FIELDS = ['id', 'title', 'date', 'url', 'image', 'when', 'details', 'caption'] as const;
 
 export function loadPlatforms(file: SourceFile): { platforms: PlatformEntry[]; issues: ContentIssue[] } {
   const { items, issues } = loadJsonList(file, PLATFORM_FIELDS, (r) =>
@@ -509,6 +514,37 @@ export function loadLinks(file: SourceFile): { links: LinkEntry[]; issues: Conte
   return { links: issues.length ? [] : items, issues };
 }
 
+/** Newest first, as the home page shows them. */
+export function compareEvents(a: EventEntry, b: EventEntry): number {
+  return b.date.localeCompare(a.date) || b.id.localeCompare(a.id);
+}
+
+export function loadEvents(file: SourceFile, ctx: ValidationContext): { events: EventEntry[]; issues: ContentIssue[] } {
+  const { items, issues } = loadJsonList(
+    file,
+    EVENT_FIELDS,
+    (r) => {
+      const image = r.requiredString('image');
+      if (image && !/^content\/events\/images\/[^/]+\.(jpe?g|png|webp)$/i.test(image)) {
+        r.fail('image', `"image" must be a file in content/events/images/, for example content/events/images/123.jpg (got "${image}")`);
+      } else if (image && !ctx.assetExists(image)) {
+        r.fail('image', `the image "${image}" does not exist`);
+      }
+      return withOptional<EventEntry>(
+        {
+          id: r.requiredString('id'),
+          title: r.requiredString('title'),
+          date: r.requiredDate('date'),
+          image,
+        },
+        { url: r.optionalUrl('url'), when: r.optionalString('when'), details: r.optionalString('details'), caption: r.optionalString('caption') },
+      );
+    },
+    'id',
+  );
+  return { events: issues.length ? [] : items.sort(compareEvents), issues };
+}
+
 // ---------------------------------------------------------------------------
 // Everything
 
@@ -518,6 +554,7 @@ export interface ContentSet {
   about: string;
   platforms: PlatformEntry[];
   links: LinkEntry[];
+  events: EventEntry[];
   issues: ContentIssue[];
 }
 
@@ -528,6 +565,7 @@ export function loadContent(
     about?: SourceFile | undefined;
     platforms?: SourceFile | undefined;
     links?: SourceFile | undefined;
+    events?: SourceFile | undefined;
   },
   ctx: ValidationContext,
 ): ContentSet {
@@ -536,6 +574,7 @@ export function loadContent(
   const tools: Tool[] = [];
   let platforms: PlatformEntry[] = [];
   let links: LinkEntry[] = [];
+  let events: EventEntry[] = [];
 
   for (const file of input.challenges) {
     const result = loadChallenge(file, ctx);
@@ -564,10 +603,15 @@ export function loadContent(
     issues.push(...result.issues);
     links = result.links;
   }
+  if (input.events) {
+    const result = loadEvents(input.events, ctx);
+    issues.push(...result.issues);
+    events = result.events;
+  }
 
   challenges.sort(compareNewest);
   tools.sort((a, b) => a.name.localeCompare(b.name));
-  return { challenges, tools, about, platforms, links, issues };
+  return { challenges, tools, about, platforms, links, events, issues };
 }
 
 export function compareNewest(a: Challenge, b: Challenge): number {

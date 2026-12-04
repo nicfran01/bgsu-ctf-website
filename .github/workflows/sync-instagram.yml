@@ -1,0 +1,67 @@
+# Adds new posts from the club's Instagram account to content/events.json and
+# commits them, which redeploys the site. See "Instagram events" in README.md
+# for the one-time setup (one repository secret).
+name: Sync Instagram events
+
+on:
+  schedule:
+    # Check for new posts every 6 hours. Behold's free plan updates the feed once a
+    # day and allows 1,200 feed reads a month; this uses about 124.
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the new events
+  actions: write # start the GitHub Pages deploy
+
+concurrency:
+  group: sync-instagram
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # RapidOCR reads the text in the post images. Its models ship inside the
+      # package, and pip's download cache is reused between runs.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: scripts/ocr/requirements.txt
+
+      - run: pip install -r scripts/ocr/requirements.txt
+
+      - name: Add new posts
+        run: npm run sync:events
+        env:
+          BEHOLD_FEED_URL: ${{ secrets.BEHOLD_FEED_URL }}
+
+      - name: Check the content
+        run: npm run lint:content && npm test
+
+      - name: Commit and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add content/events.json content/events
+          if git diff --cached --quiet; then
+            echo "No new events."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync Instagram events"
+          git push
+          # Pushes made with the workflow token do not start other workflows,
+          # so start the GitHub Pages deploy here. Vercel deploys from the push.
+          gh workflow run deploy-pages.yml --ref "$GITHUB_REF_NAME"

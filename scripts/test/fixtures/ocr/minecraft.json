@@ -1,0 +1,84 @@
+{
+"boxes": [
+{
+"text": "BGSU",
+"confidence": 100.0,
+"top": 60,
+"bottom": 126,
+"left": 527,
+"right": 741
+},
+{
+"text": "CTF CLUB",
+"confidence": 94.0,
+"top": 140,
+"bottom": 204,
+"left": 463,
+"right": 828
+},
+{
+"text": "SECURE MINECRAFT SERVERS",
+"confidence": 95.5,
+"top": 250,
+"bottom": 318,
+"left": 31,
+"right": 1061
+},
+{
+"text": "DOCOT+E+RUST",
+"confidence": 68.5,
+"top": 320,
+"bottom": 369,
+"left": 244,
+"right": 845
+},
+{
+"text": "WANT TO PLAY MINECRAFT WITH FRIENDS OVER BREAK WITHOUT EXPOSING",
+"confidence": 99.4,
+"top": 950,
+"bottom": 989,
+"left": 24,
+"right": 1064
+},
+{
+"text": "YOUR HOME NETWORK? LEARN HOW TO HOST YOUR OWN SERVER SAFELY,",
+"confidence": 99.9,
+"top": 997,
+"bottom": 1040,
+"left": 38,
+"right": 1051
+},
+{
+"text": "THEN TAKE HOME A READY-MADE SERVER KIT WITH STEP-BY-STEP GUIDES.",
+"confidence": 99.5,
+"top": 1045,
+"bottom": 1088,
+"left": 25,
+"right": 1059
+},
+{
+"text": "NO EXPERIENCE REQUIRED.",
+"confidence": 98.3,
+"top": 1117,
+"bottom": 1157,
+"left": 356,
+"right": 730
+},
+{
+"text": "Wednesday, 12-2-26",
+"confidence": 99.7,
+"top": 1190,
+"bottom": 1251,
+"left": 268,
+"right": 802
+},
+{
+"text": "6:00PM, Hayes Hall 118",
+"confidence": 99.7,
+"top": 1258,
+"bottom": 1316,
+"left": 242,
+"right": 846
+}
+]
+}

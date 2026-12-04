@@ -14,7 +14,8 @@
     "lint:content": "tsx scripts/check-writing.ts",
     "test": "tsx --test scripts/test/*.test.ts",
     "new:challenge": "tsx scripts/new-challenge.ts",
-    "new:tool": "tsx scripts/new-tool.ts"
+    "new:tool": "tsx scripts/new-tool.ts",
+    "sync:events": "tsx scripts/sync-instagram.ts"
   },
   "dependencies": {
     "altcha": "^3.5.0",

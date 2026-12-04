@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { loadChallenge, loadLinks, loadPlatforms, loadTool, type ValidationContext } from '../../src/lib/content/validate.ts';
+import { loadChallenge, loadEvents, loadLinks, loadPlatforms, loadTool, type ValidationContext } from '../../src/lib/content/validate.ts';
 import { challengeTemplate, toolTemplate } from '../lib/templates.ts';
 
 const PATH = 'content/challenges/sample/writeup.md';
@@ -259,5 +259,43 @@ describe('links.json', () => {
   test('a link without a url is reported', () => {
     const r = loadLinks({ path: 'content/links.json', source: JSON.stringify([{ name: 'Club', description: 'Our page.' }]) });
     assert.ok(r.issues.some((i) => i.field === 'Club > url'));
+  });
+});
+
+describe('events.json', () => {
+  const PATH_E = 'content/events.json';
+  const IMG = 'content/events/images/1.jpg';
+  const event = { id: '1', title: 'Web Night', date: '2026-12-01', url: 'https://www.instagram.com/p/abc/', image: IMG };
+  const load = (data: unknown, assets = [IMG, 'content/events/images/2.jpg']) =>
+    loadEvents({ path: PATH_E, source: JSON.stringify(data) }, ctx(assets));
+
+  test('valid events load newest first', () => {
+    const r = load([event, { ...event, id: '2', date: '2026-12-08', image: 'content/events/images/2.jpg', details: 'Room 117' }]);
+    assert.deepEqual(r.issues, []);
+    assert.deepEqual(r.events.map((e) => e.id), ['2', '1']);
+  });
+
+  test('the post link is optional', () => {
+    const { url: _url, ...noLink } = event;
+    const r = load([noLink]);
+    assert.deepEqual(r.issues, []);
+    assert.equal(r.events[0]?.url, undefined);
+  });
+
+  test('a missing image file is reported', () => {
+    const r = load([event], []);
+    assert.ok(r.issues.some((i) => i.field === '1 > image' && /does not exist/.test(i.message)));
+  });
+
+  test('an image outside content/events/images is reported', () => {
+    const r = load([{ ...event, image: 'content/other/1.jpg' }], ['content/other/1.jpg']);
+    assert.ok(r.issues.some((i) => i.field === '1 > image' && /content\/events\/images/.test(i.message)));
+  });
+
+  test('duplicate ids, bad dates, and unknown fields are reported', () => {
+    const r = load([event, { ...event, date: '12/01/2026', alt: 'x' }]);
+    assert.ok(r.issues.some((i) => /"1" is listed more than once/.test(i.message)));
+    assert.ok(r.issues.some((i) => i.field === '1 > date'));
+    assert.ok(r.issues.some((i) => i.field === '1 > alt'));
   });
 });

@@ -63,6 +63,27 @@ export interface LinkEntry {
   description: string;
 }
 
+/**
+ * One entry in content/events.json: a club Instagram post. scripts/sync-instagram.ts
+ * adds these, and any field can be fixed by hand afterward.
+ */
+export interface EventEntry {
+  /** The Instagram media id, the post's short code, or flyer-<date> for a flyer added without a link. The sync script uses it to skip posts it already added. */
+  id: string;
+  title: string;
+  /** The day the post went up, YYYY-MM-DD. */
+  date: string;
+  /** The post on Instagram. Missing for a flyer added by hand without its post link. */
+  url?: string;
+  /** Repo-relative path, for example content/events/images/123.jpg */
+  image: string;
+  /** Date, time, and place read from the image, for example "Wednesday, 10-14-26 · 6:00PM, Hayes Hall 118". */
+  when?: string;
+  /** The rest of the text read from the image, one paragraph per line. */
+  details?: string;
+  caption?: string;
+}
+
 export interface ChallengeFile {
   /** Path relative to the challenge's files/ folder, using forward slashes. */
   path: string;

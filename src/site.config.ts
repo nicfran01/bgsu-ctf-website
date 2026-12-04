@@ -15,6 +15,13 @@ export const siteConfig = {
 
   // How many write-ups the home page lists under "Recent write-ups" (3 to 6 reads well).
   recentWriteupCount: 6,
+
+  // How many Instagram posts the home page shows under "Events", about a school
+  // year of weekly posts. The sync script (npm run sync:events) keeps this many in
+  // content/events.json. Behold's free plan sends only the newest 6 posts, but
+  // entries stay after they leave the feed, so the list grows over time. Older
+  // posts can be added with npm run sync:events -- --add (see README.md).
+  eventCount: 30,
 } as const;
 
 export function repoUrl(): string {

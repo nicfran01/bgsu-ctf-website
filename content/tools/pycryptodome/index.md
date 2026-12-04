@@ -4,7 +4,7 @@ category: crypto
 summary: A Python crypto library with real ciphers and the number helpers RSA and Diffie-Hellman challenges need, such as long_to_bytes and inverse.
 platforms: [linux, macos, windows]
 officialUrl: https://pycryptodome.readthedocs.io/
-tags: [crypto, rsa, aes, python, number-theory]
+tags: [crypto, rsa, aes, python, number-theory, gmpy2]
 ---
 
 ## What It Is
@@ -95,6 +95,22 @@ key = RSA.import_key(open("key.pem", "rb").read())
 print(key.n.bit_length(), key.e)   # 2048 65537
 ```
 
+### Big roots with gmpy2
+
+Some RSA attacks need the exact integer root of a huge number, which `**(1/3)` cannot do because floats lose precision. The `gmpy2` library has `iroot`. Install it with `pip install gmpy2`.
+
+The tiny-exponent attack from crypto night: with `e = 3`, no padding, and a short message, `m**3` is smaller than `n`, so the ciphertext is exactly `m**3` and its cube root is the message:
+
+```python
+from gmpy2 import iroot
+from Crypto.Util.number import long_to_bytes
+
+c = 1374928034627299363726086125   # = m**3
+m, exact = iroot(c, 3)
+print(exact)                        # True means an exact root
+print(long_to_bytes(int(m)))        # b'BGSU'
+```
+
 Hashing works through the `Crypto.Hash` modules, though Python's built-in `hashlib` covers the common ones too:
 
 ```python
@@ -115,3 +131,4 @@ SHA256.new(b"bgsu").hexdigest()
 - [PyCryptodome documentation](https://pycryptodome.readthedocs.io/)
 - [Crypto.Util.number reference](https://pycryptodome.readthedocs.io/en/latest/src/util/util.html)
 - [PKCS#1 OAEP](https://pycryptodome.readthedocs.io/en/latest/src/cipher/oaep.html)
+- [gmpy2 documentation](https://gmpy2.readthedocs.io/)

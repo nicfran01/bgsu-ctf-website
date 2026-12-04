@@ -1,0 +1,84 @@
+{
+"boxes": [
+{
+"text": "BGSU",
+"confidence": 100.0,
+"top": 58,
+"bottom": 127,
+"left": 526,
+"right": 742
+},
+{
+"text": "CTF CLUB",
+"confidence": 93.9,
+"top": 139,
+"bottom": 203,
+"left": 463,
+"right": 827
+},
+{
+"text": "REVERSE ENGINEERING",
+"confidence": 98.9,
+"top": 267,
+"bottom": 346,
+"left": 17,
+"right": 1069
+},
+{
+"text": "HOW TO READ A PROGRAM WITH NO SOURCE CODE!",
+"confidence": 99.1,
+"top": 350,
+"bottom": 396,
+"left": 134,
+"right": 945
+},
+{
+"text": "BINARYNINJA",
+"confidence": 100.0,
+"top": 767,
+"bottom": 930,
+"left": 214,
+"right": 861
+},
+{
+"text": "LEARN HOW PROGRAMS GET TAKEN APART, THEN CRACK",
+"confidence": 97.0,
+"top": 997,
+"bottom": 1039,
+"left": 139,
+"right": 948
+},
+{
+"text": "THREE CHALLENGES WITH BINARY NINJA.",
+"confidence": 99.1,
+"top": 1049,
+"bottom": 1089,
+"left": 246,
+"right": 842
+},
+{
+"text": "NO EXPERIENCE REQUIRED.",
+"confidence": 99.0,
+"top": 1122,
+"bottom": 1165,
+"left": 348,
+"right": 737
+},
+{
+"text": "Wednesday, 10-14-26",
+"confidence": 99.3,
+"top": 1189,
+"bottom": 1252,
+"left": 252,
+"right": 817
+},
+{
+"text": "6:00PM, Hayes Hall 118",
+"confidence": 99.9,
+"top": 1258,
+"bottom": 1317,
+"left": 241,
+"right": 847
+}
+]
+}

@@ -1,0 +1,108 @@
+{
+"boxes": [
+{
+"text": "BGSU",
+"confidence": 100.0,
+"top": 60,
+"bottom": 126,
+"left": 527,
+"right": 741
+},
+{
+"text": "CTF CLUB",
+"confidence": 95.4,
+"top": 139,
+"bottom": 206,
+"left": 462,
+"right": 829
+},
+{
+"text": "OSINT",
+"confidence": 100.0,
+"top": 254,
+"bottom": 343,
+"left": 391,
+"right": 701
+},
+{
+"text": "HOW MUCH CAN SOMEONE LEARN ABOUT YOU FROM PUBLIC INFORMATION?",
+"confidence": 98.5,
+"top": 351,
+"bottom": 390,
+"left": 20,
+"right": 1060
+},
+{
+"text": "<1>",
+"confidence": 83.1,
+"top": 586,
+"bottom": 624,
+"left": 289,
+"right": 348
+},
+{
+"text": "OSINT",
+"confidence": 100.0,
+"top": 659,
+"bottom": 711,
+"left": 467,
+"right": 621
+},
+{
+"text": "in",
+"confidence": 99.6,
+"top": 766,
+"bottom": 811,
+"left": 742,
+"right": 791
+},
+{
+"text": "f",
+"confidence": 52.5,
+"top": 898,
+"bottom": 940,
+"left": 433,
+"right": 474
+},
+{
+"text": "LEARN HOW INVESTIGATORS AND ATTACKERS USE OPEN SOURCE INTELLIGENCE,",
+"confidence": 99.6,
+"top": 1001,
+"bottom": 1039,
+"left": 20,
+"right": 1075
+},
+{
+"text": "WATCH A LIVE DEMO, THEN SOLVE CHALLENGES ON TRYHACKME.",
+"confidence": 99.0,
+"top": 1048,
+"bottom": 1087,
+"left": 120,
+"right": 977
+},
+{
+"text": "NO EXPERIENCE REQUIRED.",
+"confidence": 98.0,
+"top": 1114,
+"bottom": 1154,
+"left": 367,
+"right": 729
+},
+{
+"text": "Wednesday,11-4-26",
+"confidence": 99.9,
+"top": 1190,
+"bottom": 1252,
+"left": 269,
+"right": 803
+},
+{
+"text": "6:00PM, Hayes Hall 118",
+"confidence": 98.2,
+"top": 1257,
+"bottom": 1318,
+"left": 241,
+"right": 847
+}
+]
+}
