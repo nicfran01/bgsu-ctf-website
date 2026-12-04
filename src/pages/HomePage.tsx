@@ -4,6 +4,7 @@ import { ChallengeCard } from '../components/ChallengeCard';
 import cardStyles from '../components/Card.module.css';
 import { EventRow } from '../components/EventRow';
 import { InstagramIcon } from '../components/InstagramIcon';
+import { InterestQuiz } from '../components/InterestQuiz';
 import { challenges, events, links, tools } from '../lib/content/load';
 import { plural } from '../lib/format';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
@@ -65,6 +66,13 @@ export function HomePage() {
         ) : (
           <p className={styles.counts}>No events posted yet.</p>
         )}
+      </section>
+
+      <section aria-labelledby="quiz-heading" className={styles.quiz}>
+        <h2 id="quiz-heading" className={`${styles.sectionTitle} ${styles.quizTitle}`}>
+          Not sure where to start?
+        </h2>
+        <InterestQuiz />
       </section>
 
       <section aria-labelledby="recent-heading" className={styles.recent}>

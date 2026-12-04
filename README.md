@@ -174,6 +174,12 @@ The Resources page has two buttons that open these folders on GitHub:
 
 Upload the file to the right folder (on GitHub: **Add file > Upload files**) and open a pull request. Start the file name with the meeting date, such as `2026-11-05-intro-to-steganography.pdf`, and prefer PDF so it opens in the browser. The site never copies these files, so nothing else needs to change. The `README.md` in each folder has the details.
 
+## Home page quiz
+
+The **Not sure where to start?** section on the Home page asks six questions and suggests the three challenge categories that fit best, with starter write-ups, tool guides, and practice sites for each. Answers stay in the visitor's browser and are never sent anywhere.
+
+The questions, the points each answer gives, and the text for each category are in `QUIZ_QUESTIONS` and `QUIZ_RESULTS` in `src/content.config.ts`. After changing them, run `npm test`: it fails if an answer points at a category that does not exist, or if a category can no longer come out on top.
+
 ## Instagram events
 
 The **Events** row on the Home page shows the club's newest Instagram posts. Nobody has to add them by hand. [Behold](https://behold.so), a free service, reads the club account and publishes the recent posts as a JSON feed. The **Sync Instagram events** workflow checks that feed every 6 hours, and for each new post it:
