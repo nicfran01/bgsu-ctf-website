@@ -18,9 +18,9 @@ function EventCard({ event, onOpen }: { event: EventEntry; onOpen: () => void })
           </button>
         </h3>
         {event.when ? (
-          <EventWhen when={event.when} postedOn={event.date} />
+          <EventWhen when={event.when} postedOn={event.date} className={styles.info} />
         ) : (
-          <p className={styles.date}>
+          <p className={`${styles.date} ${styles.info}`}>
             Posted <time dateTime={event.date}>{formatDate(event.date)}</time>
           </p>
         )}
